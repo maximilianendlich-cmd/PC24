@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC-24 weight and balance</title>
+<meta name="description" content="Weight and balance load sheet for the Pilatus PC-24. Configure with your AFM data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9ECEF;--panel:#FFFFFF;--ink:#16232E;--muted:#5B6B78;--line:#CBD3DA;--line-2:#9AA7B2;
+  --go:#0E7C5B;--go-bg:#DCF2E9;--nogo:#B42B1E;--nogo-bg:#F8DEDA;--warn:#B8791A;--warn-bg:#FBECD2;
+  --zfw:#5B4FCF;--tow:#0E7C5B;--lw:#C8511B;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+input[type=number]{width:100%;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:#fff;font-family:var(--mono);font-size:14px;text-align:right}
+input[type=number]:focus,input[type=text]:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+input[type=text]{height:36px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:#fff}
+button{height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:4px;background:#fff;cursor:pointer;font-weight:500}
+button:hover{background:#F3F5F7}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:0}
+#annun{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:4px;font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#annun.go{background:var(--go-bg);color:var(--go)}
+#annun.nogo{background:var(--nogo-bg);color:var(--nogo)}
+#annun.warn{background:var(--warn-bg);color:var(--warn)}
+#annun .dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.notice{background:var(--warn-bg);color:#6B4409;border-left:4px solid var(--warn);padding:10px 14px;font-size:13px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:880px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.panel h2{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.row label{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line-2)}
+th.r,td.r{text-align:right}
+td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.mono{font-family:var(--mono);font-size:14px;text-align:right}
+tr.sum td{font-weight:500;background:#F3F5F7}
+tr.sum td.mono{font-weight:500}
+.fuelarm{color:var(--muted);font-size:12px;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:4px;padding:10px 12px;border-top:4px solid var(--line-2)}
+.card.z{border-top-color:var(--zfw)}.card.t{border-top-color:var(--tow)}.card.l{border-top-color:var(--lw)}.card.r{border-top-color:var(--line-2)}
+.card .k{font-size:12px;color:var(--muted)}
+.card .v{font-family:var(--mono);font-size:22px;font-weight:500;line-height:1.3}
+.card .s{font-size:12px;font-family:var(--mono);margin-top:4px}
+.ok{color:var(--go)}.bad{color:var(--nogo);font-weight:500}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:500;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.grid label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.setup h3{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px}
+.hint{font-size:12px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:20px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+@media print{
+  header{position:static}body{background:#fff}main{padding:0}
+  .panel{border:none;padding:0}details,.notice,button,footer .noprint{display:none}
+  input[type=number]{border:none;height:auto;padding:0}
+  .cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">PC-24 weight and balance<small>Load sheet · <span id="regOut">unconfigured aircraft</span></small></div>
+    <div id="annun" class="warn" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="annunText">Calculating</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="notice" id="sampleNotice">Station arms, LEMAC/MAC and the CG envelope are placeholders until you enter your aircraft's AFM and weighing-report values under Aircraft setup. Verify every result against the AFM before flight.</div>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>Loading</h2>
+      <div class="row">
+        <label>Weights in</label>
+        <button id="uLb" type="button" aria-pressed="true">lb</button>
+        <button id="uKg" type="button" aria-pressed="false">kg</button>
+        <span class="hint">Arms stay in the AFM's units. Moment = weight × arm ÷ 1000.</span>
+      </div>
+      <table>
+        <colgroup><col style="width:40%"><col style="width:22%"><col style="width:18%"><col style="width:20%"></colgroup>
+        <thead><tr><th>Station</th><th class="r">Weight (<span class="u">lb</span>)</th><th class="r">Arm</th><th class="r">Moment/1000</th></tr></thead>
+        <tbody id="stations"></tbody>
+        <tbody>
+          <tr class="sum"><td>Zero fuel weight</td><td class="mono" id="zfwW"></td><td class="mono" id="zfwA"></td><td class="mono" id="zfwM"></td></tr>
+          <tr><td>Fuel on board at ramp</td><td><input type="number" id="wF" value="4500" min="0"></td><td><input type="number" id="aF" value="300" step="0.1"></td><td class="mono" id="mF"></td></tr>
+          <tr class="sum"><td>Ramp weight</td><td class="mono" id="rmpW"></td><td class="mono" id="rmpA"></td><td class="mono" id="rmpM"></td></tr>
+          <tr><td>Taxi fuel</td><td><input type="number" id="wT" value="100" min="0"></td><td class="fuelarm">fuel arm</td><td class="mono" id="mT"></td></tr>
+          <tr class="sum"><td>Takeoff weight</td><td class="mono" id="towW"></td><td class="mono" id="towA"></td><td class="mono" id="towM"></td></tr>
+          <tr><td>Trip fuel</td><td><input type="number" id="wB" value="2500" min="0"></td><td class="fuelarm">fuel arm</td><td class="mono" id="mB"></td></tr>
+          <tr class="sum"><td>Landing weight</td><td class="mono" id="lwW"></td><td class="mono" id="lwA"></td><td class="mono" id="lwM"></td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:12px">
+        <button type="button" id="clearLoad">Clear payload</button>
+        <button type="button" onclick="window.print()">Print load sheet</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Result</h2>
+      <div class="cards">
+        <div class="card z"><div class="k">Zero fuel weight</div><div class="v" id="cZ"></div><div class="s" id="sZ"></div></div>
+        <div class="card r"><div class="k">Ramp weight</div><div class="v" id="cR"></div><div class="s" id="sR"></div></div>
+        <div class="card t"><div class="k">Takeoff weight</div><div class="v" id="cT"></div><div class="s" id="sT"></div></div>
+        <div class="card l"><div class="k">Landing weight</div><div class="v" id="cL"></div><div class="s" id="sL"></div></div>
+      </div>
+      <div id="fuelMsg" class="bad" style="font-size:13px;margin-bottom:8px"></div>
+      <svg id="env" viewBox="0 0 560 360" role="img" aria-label="CG envelope with zero fuel, takeoff and landing points"><g id="envG"></g></svg>
+      <div class="legend"><span><i style="background:var(--zfw)"></i>ZFW</span><span><i style="background:var(--tow)"></i>TOW</span><span><i style="background:var(--lw)"></i>LW</span><span><i style="background:#0E7C5B;opacity:.25;border-radius:2px"></i>Envelope</span></div>
+    </section>
+  </div>
+
+  <details id="setup" class="setup">
+    <summary>Aircraft setup</summary>
+    <div class="panel">
+      <div class="row">
+        <label for="reg">Registration</label><input type="text" id="reg" placeholder="HB-XXX" style="width:140px">
+        <span class="hint">Everything here is saved in this browser. Export to move it to another device.</span>
+      </div>
+      <h3>Weight limits (<span class="u">lb</span>)</h3>
+      <div class="grid">
+        <div><label for="mrw">Max ramp</label><input type="number" id="mrw" value="18840"></div>
+        <div><label for="mtow">Max takeoff</label><input type="number" id="mtow" value="18740"></div>
+        <div><label for="mlw">Max landing</label><input type="number" id="mlw" value="17340"></div>
+        <div><label for="mzfw">Max zero fuel</label><input type="number" id="mzfw" value="14660"></div>
+        <div><label for="mfuel">Max usable fuel</label><input type="number" id="mfuel" value="5964"></div>
+      </div>
+      <h3>Mean aerodynamic chord</h3>
+      <div class="grid">
+        <div><label for="lemac">LEMAC arm</label><input type="number" id="lemac" value="260" step="0.1"></div>
+        <div><label for="mac">MAC length</label><input type="number" id="mac" value="80" step="0.1"></div>
+      </div>
+      <h3>CG envelope (% MAC)</h3>
+      <div class="grid">
+        <div><label for="envLo">Low corner weight (<span class="u">lb</span>)</label><input type="number" id="envLo" value="11000"></div>
+        <div><label for="fwdLo">Fwd limit at low weight</label><input type="number" id="fwdLo" value="12" step="0.1"></div>
+        <div><label for="fwdHi">Fwd limit at MTOW</label><input type="number" id="fwdHi" value="18" step="0.1"></div>
+        <div><label for="aftLo">Aft limit at low weight</label><input type="number" id="aftLo" value="38" step="0.1"></div>
+        <div><label for="aftHi">Aft limit at MTOW</label><input type="number" id="aftHi" value="36" step="0.1"></div>
+      </div>
+      <p class="hint">Station names and arms are edited directly in the loading table. The basic empty weight row is the first station.</p>
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="save">Save setup</button>
+        <button type="button" id="export">Export JSON</button>
+        <button type="button" id="importBtn">Import JSON</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none">
+        <button type="button" id="reset">Reset to placeholders</button>
+        <span id="setupMsg" class="hint"></span>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer>Not an approved flight-planning document. The pilot in command is responsible for verifying weight and balance against the AFM.</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KG=0.45359237;
+const STORE='pc24wb.config';
+const DEFAULT={registration:'',unit:'lb',
+  limits:{mrw:18840,mtow:18740,mlw:17340,mzfw:14660,maxFuel:5964},
+  mac:{lemac:260,length:80},
+  envelope:{lowWeight:11000,fwdLo:12,fwdHi:18,aftLo:38,aftHi:36},
+  stations:[
+    {name:'Basic empty weight',weight:11559,arm:285},
+    {name:'Pilot',weight:190,arm:265},
+    {name:'Copilot / front right',weight:0,arm:265},
+    {name:'Cabin row 1',weight:0,arm:305},
+    {name:'Cabin row 2',weight:0,arm:345},
+    {name:'Cabin row 3',weight:0,arm:385},
+    {name:'Lavatory / aft seat',weight:0,arm:415},
+    {name:'Cargo compartment',weight:0,arm:450}],
+  fuelArm:300};
+let unit='lb';
+let configured=false;
+
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v;};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const f1=n=>n.toFixed(1);
+
+function buildStations(st){
+  $('stations').innerHTML=st.map((s,i)=>'<tr><td><input type="text" class="sname" value="'+s.name.replace(/"/g,'&quot;')+'" style="width:100%"></td><td><input type="number" class="sw" value="'+s.weight+'" min="0"></td><td><input type="number" class="sa" value="'+s.arm+'" step="0.1"></td><td class="mono sm"></td></tr>').join('');
+  document.querySelectorAll('#stations input').forEach(i=>i.addEventListener('input',calc));
+}
+function applyConfig(c){
+  unit=c.unit||'lb';
+  $('reg').value=c.registration||'';
+  $('mrw').value=c.limits.mrw;$('mtow').value=c.limits.mtow;$('mlw').value=c.limits.mlw;$('mzfw').value=c.limits.mzfw;$('mfuel').value=c.limits.maxFuel;
+  $('lemac').value=c.mac.lemac;$('mac').value=c.mac.length;
+  $('envLo').value=c.envelope.lowWeight;$('fwdLo').value=c.envelope.fwdLo;$('fwdHi').value=c.envelope.fwdHi;$('aftLo').value=c.envelope.aftLo;$('aftHi').value=c.envelope.aftHi;
+  buildStations(c.stations);
+  $('aF').value=c.fuelArm;
+  syncUnitUI();
+}
+function readConfig(){
+  const rows=[...document.querySelectorAll('#stations tr')];
+  return {registration:$('reg').value.trim(),unit:unit,
+    limits:{mrw:num('mrw'),mtow:num('mtow'),mlw:num('mlw'),mzfw:num('mzfw'),maxFuel:num('mfuel')},
+    mac:{lemac:num('lemac'),length:num('mac')},
+    envelope:{lowWeight:num('envLo'),fwdLo:num('fwdLo'),fwdHi:num('fwdHi'),aftLo:num('aftLo'),aftHi:num('aftHi')},
+    stations:rows.map(r=>({name:r.querySelector('.sname').value,weight:parseFloat(r.querySelector('.sw').value)||0,arm:parseFloat(r.querySelector('.sa').value)||0})),
+    fuelArm:num('aF')};
+}
+function syncUnitUI(){
+  document.querySelectorAll('.u').forEach(e=>e.textContent=unit);
+  $('uLb').classList.toggle('on',unit==='lb');$('uKg').classList.toggle('on',unit==='kg');
+  $('uLb').setAttribute('aria-pressed',unit==='lb');$('uKg').setAttribute('aria-pressed',unit==='kg');
+}
+function setUnit(u){
+  if(u===unit)return;
+  const f=u==='kg'?KG:1/KG;
+  ['wF','wT','wB','mrw','mtow','mlw','mzfw','mfuel','envLo'].forEach(id=>{$(id).value=Math.round(num(id)*f);});
+  document.querySelectorAll('.sw').forEach(i=>{i.value=Math.round((parseFloat(i.value)||0)*f);});
+  unit=u;syncUnitUI();calc();
+}
+
+function pct(arm){const mac=num('mac');return mac?((arm-num('lemac'))/mac*100):0;}
+function lim(w,lo,hi){const wl=num('envLo'),wh=num('mtow');if(wh===wl)return lo;const t=Math.max(0,Math.min(1,(w-wl)/(wh-wl)));return lo+(hi-lo)*t;}
+function cgOk(w,arm){const p=pct(arm);return p>=lim(w,num('fwdLo'),num('fwdHi'))&&p<=lim(w,num('aftLo'),num('aftHi'));}
+function setCard(c,s,w,arm,max,label){
+  const p=pct(arm),wOk=w<=max,cOk=cgOk(w,arm);
+  $(c).textContent=fmt(w)+' '+unit;
+  $(s).innerHTML='CG '+f1(arm)+' · '+f1(p)+'% MAC<br><span class="'+(wOk?'ok':'bad')+'">'+(wOk?'≤ ':'> ')+label+' '+fmt(max)+'</span> · <span class="'+(cOk?'ok':'bad')+'">'+(cOk?'in envelope':'outside envelope')+'</span>';
+  return wOk&&cOk;
+}
+function calc(){
+  let zw=0,zm=0;
+  document.querySelectorAll('#stations tr').forEach(r=>{
+    const w=parseFloat(r.querySelector('.sw').value)||0,a=parseFloat(r.querySelector('.sa').value)||0,m=w*a/1000;
+    zw+=w;zm+=m;r.querySelector('.sm').textContent=m.toFixed(2);
+  });
+  const za=zw?zm*1000/zw:0;
+  $('zfwW').textContent=fmt(zw);$('zfwA').textContent=f1(za);$('zfwM').textContent=zm.toFixed(2);
+  const wf=num('wF'),af=num('aF'),mf=wf*af/1000;$('mF').textContent=mf.toFixed(2);
+  const rw=zw+wf,rm=zm+mf,ra=rw?rm*1000/rw:0;
+  $('rmpW').textContent=fmt(rw);$('rmpA').textContent=f1(ra);$('rmpM').textContent=rm.toFixed(2);
+  const wt=num('wT'),mt=wt*af/1000;$('mT').textContent='−'+mt.toFixed(2);
+  const tw=rw-wt,tm=rm-mt,ta=tw?tm*1000/tw:0;
+  $('towW').textContent=fmt(tw);$('towA').textContent=f1(ta);$('towM').textContent=tm.toFixed(2);
+  const wb=num('wB'),mb=wb*af/1000;$('mB').textContent='−'+mb.toFixed(2);
+  const lw=tw-wb,lm=tm-mb,la=lw?lm*1000/lw:0;
+  $('lwW').textContent=fmt(lw);$('lwA').textContent=f1(la);$('lwM').textContent=lm.toFixed(2);
+  const ok=[setCard('cZ','sZ',zw,za,num('mzfw'),'MZFW'),setCard('cR','sR',rw,ra,num('mrw'),'MRW'),setCard('cT','sT',tw,ta,num('mtow'),'MTOW'),setCard('cL','sL',lw,la,num('mlw'),'MLW')].every(Boolean);
+  let fm='';
+  if(wf>num('mfuel'))fm='Fuel on board exceeds max usable fuel.';
+  else if(wf<wt+wb)fm='Fuel on board is less than taxi plus trip fuel.';
+  $('fuelMsg').textContent=fm;
+  const a=$('annun');
+  if(ok&&!fm){a.className=configured?'go':'warn';$('annunText').textContent=configured?'Within limits':'Within limits · placeholder data';}
+  else{a.className='nogo';$('annunText').textContent='Out of limits';}
+  draw([[zw,za,'#5B4FCF','ZFW'],[tw,ta,'#0E7C5B','TOW'],[lw,la,'#C8511B','LW']]);
+}
+function draw(pts){
+  const L=64,R=544,T=16,B=316;
+  const wl=num('envLo'),wh=Math.max(num('mrw'),num('mtow'))*1.02;
+  const xs=[num('fwdLo'),num('fwdHi'),num('aftLo'),num('aftHi')].concat(pts.map(p=>pct(p[1])));
+  const xmin=Math.floor(Math.min.apply(null,xs)/5)*5-5,xmax=Math.ceil(Math.max.apply(null,xs)/5)*5+5;
+  const ys=[wl,wh].concat(pts.map(p=>p[0]));
+  const ymin=Math.min.apply(null,ys)*0.97,ymax=Math.max.apply(null,ys)*1.02;
+  const X=p=>L+(p-xmin)/(xmax-xmin)*(R-L),Y=w=>B-(w-ymin)/(ymax-ymin)*(B-T);
+  let s='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#F7F8FA" stroke="#CBD3DA"/>';
+  for(let p=xmin;p<=xmax;p+=5){s+='<line x1="'+X(p)+'" y1="'+T+'" x2="'+X(p)+'" y2="'+B+'" stroke="#CBD3DA"/><text x="'+X(p)+'" y="'+(B+16)+'" text-anchor="middle" font-size="11" fill="#5B6B78" font-family="IBM Plex Mono,monospace">'+p+'</text>';}
+  const step=unit==='kg'?500:1000;
+  for(let w=Math.ceil(ymin/step)*step;w<=ymax;w+=step){s+='<line x1="'+L+'" y1="'+Y(w)+'" x2="'+R+'" y2="'+Y(w)+'" stroke="#CBD3DA"/><text x="'+(L-6)+'" y="'+(Y(w)+4)+'" text-anchor="end" font-size="11" fill="#5B6B78" font-family="IBM Plex Mono,monospace">'+fmt(w)+'</text>';}
+  s+='<text x="'+((L+R)/2)+'" y="'+(B+34)+'" text-anchor="middle" font-size="12" fill="#5B6B78">CG, % MAC</text>';
+  s+='<text x="12" y="'+((T+B)/2)+'" text-anchor="middle" font-size="12" fill="#5B6B78" transform="rotate(-90 12 '+((T+B)/2)+')">Weight, '+unit+'</text>';
+  const mt=num('mtow');
+  const poly=[[num('fwdLo'),wl],[num('fwdHi'),mt],[num('aftHi'),mt],[num('aftLo'),wl]].map(p=>X(p[0])+','+Y(p[1])).join(' ');
+  s+='<polygon points="'+poly+'" fill="#0E7C5B" fill-opacity="0.14" stroke="#0E7C5B" stroke-width="1.5"/>';
+  [['mzfw','#5B4FCF','MZFW'],['mlw','#C8511B','MLW']].forEach(l=>{const y=Y(num(l[0]));s+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="'+l[1]+'" stroke-dasharray="4 4"/><text x="'+(R-4)+'" y="'+(y-4)+'" text-anchor="end" font-size="11" fill="'+l[1]+'" font-family="IBM Plex Mono,monospace">'+l[2]+'</text>';});
+  s+='<polyline points="'+pts.map(p=>X(pct(p[1]))+','+Y(p[0])).join(' ')+'" fill="none" stroke="#5B6B78" stroke-dasharray="3 3"/>';
+  pts.forEach(p=>{const x=X(pct(p[1])),y=Y(p[0]);s+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+p[2]+'" stroke="#fff" stroke-width="1.5"/><text x="'+(x+10)+'" y="'+(y+4)+'" font-size="11" fill="#16232E" font-family="IBM Plex Mono,monospace">'+p[3]+'</text>';});
+  $('envG').innerHTML=s;
+}
+
+function save(){
+  const c=readConfig();
+  try{localStorage.setItem(STORE,JSON.stringify(c));configured=true;$('setupMsg').textContent='Setup saved';}
+  catch(e){$('setupMsg').textContent='Could not save in this browser';}
+  $('regOut').textContent=c.registration||'unregistered aircraft';
+  $('sampleNotice').style.display='none';
+  calc();
+}
+function load(){
+  try{const raw=localStorage.getItem(STORE);if(raw){const c=JSON.parse(raw);applyConfig(c);configured=true;$('regOut').textContent=c.registration||'unregistered aircraft';$('sampleNotice').style.display='none';return;}}catch(e){}
+  applyConfig(DEFAULT);
+}
+$('save').addEventListener('click',save);
+$('export').addEventListener('click',()=>{
+  const c=readConfig();const blob=new Blob([JSON.stringify(c,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pc24-'+(c.registration||'aircraft')+'.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{try{const c=JSON.parse(t);if(!c.limits||!c.stations)throw 0;applyConfig(c);save();}catch(err){$('setupMsg').textContent='That file is not a valid setup export';}});
+  e.target.value='';
+});
+$('reset').addEventListener('click',()=>{
+  if(!confirm('Replace the saved setup with placeholder values?'))return;
+  try{localStorage.removeItem(STORE);}catch(e){}
+  configured=false;applyConfig(DEFAULT);$('regOut').textContent='unconfigured aircraft';$('sampleNotice').style.display='';$('setupMsg').textContent='Placeholders restored';calc();
+});
+$('clearLoad').addEventListener('click',()=>{
+  document.querySelectorAll('#stations tr').forEach((r,i)=>{if(i>0)r.querySelector('.sw').value=0;});
+  $('wF').value=0;$('wT').value=0;$('wB').value=0;calc();
+});
+$('uLb').addEventListener('click',()=>setUnit('lb'));
+$('uKg').addEventListener('click',()=>setUnit('kg'));
+document.querySelectorAll('main input').forEach(i=>i.addEventListener('input',calc));
+load();calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "pc24-weight-balance",
+  "version": "1.0.0",
+  "description": "Single-file weight and balance calculator for the Pilatus PC-24",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

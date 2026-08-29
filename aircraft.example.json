@@ -1,0 +1,18 @@
+{
+  "registration": "HB-XXX",
+  "unit": "lb",
+  "limits": { "mrw": 18840, "mtow": 18740, "mlw": 17340, "mzfw": 14660, "maxFuel": 5964 },
+  "mac": { "lemac": 260, "length": 80 },
+  "envelope": { "lowWeight": 11000, "fwdLo": 12, "fwdHi": 18, "aftLo": 38, "aftHi": 36 },
+  "stations": [
+    { "name": "Basic empty weight", "weight": 11559, "arm": 285 },
+    { "name": "Pilot", "weight": 190, "arm": 265 },
+    { "name": "Copilot / front right", "weight": 0, "arm": 265 },
+    { "name": "Cabin row 1", "weight": 0, "arm": 305 },
+    { "name": "Cabin row 2", "weight": 0, "arm": 345 },
+    { "name": "Cabin row 3", "weight": 0, "arm": 385 },
+    { "name": "Lavatory / aft seat", "weight": 0, "arm": 415 },
+    { "name": "Cargo compartment", "weight": 0, "arm": 450 }
+  ],
+  "fuelArm": 300
+}
